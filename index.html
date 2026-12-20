@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3184 · Commit Planner by Task</title>
+<meta name="description" content="Split a task into small commits with clear messages.">
+<style>:root{--bg:#10182e;--a1:#93c5fd;--a2:#4ade80;--ink:#eff6ff;--paper:#1c2a4a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="scroll">
+<header>
+<div class="icon" aria-hidden="true">🌿 💻</div>
+<p class="kicker">ARA 3184 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3184"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3184", "num": 3184, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Commit Planner by Task", "pt": "Planejador de Commits por Tarefa", "es": "Planificador de Commits por Tarea"}, "tagline": {"en": "Split a task into small commits with clear messages.", "pt": "Divida uma tarefa em commits pequenos com mensagens claras.", "es": "Divide una tarea en commits pequeños con mensajes claros."}, "group": {"en": "Code", "pt": "Código", "es": "Código"}, "tips": {"en": ["A README that shows how to run beats a long one.", "Small commits with clear messages age well.", "Write reproduction steps while the bug is fresh."], "pt": ["Um README que mostra como rodar vence um README longo.", "Commits pequenos com mensagens claras envelhecem bem.", "Escreva os passos de reprodução com o bug fresco."], "es": ["Un README que muestra cómo ejecutar vence a uno largo.", "Los commits pequeños con mensajes claros envejecen bien.", "Escribe los pasos de reproducción con el bug fresco."]}, "toolTitle": {"en": "Commit planner by task", "pt": "Planejador de commits por tarefa", "es": "Planificador de commits por tarea"}, "toolDesc": {"en": "Split a big task into steps and generate numbered Conventional Commits messages.", "pt": "Divida uma tarefa grande em passos e gere mensagens numeradas no padrão Conventional Commits.", "es": "Divide una tarea grande en pasos y genera mensajes numerados en formato Conventional Commits."}, "toolJs": "\nconst STR={en:{task:\"Big task\",taskPh:\"e.g. Add user login with email and password\",step:\"Step description\",stepPh:\"e.g. create login form component\",type:\"Type\",scope:\"Scope (optional)\",scopePh:\"e.g. auth\",add:\"Add step\",messages:\"Commit messages (in order)\",copyAll:\"Copy all\",clear:\"Clear plan\",copied:\"Copied!\",empty:\"No steps yet. Break the task into small steps, one commit each.\",need:\"Describe the step first.\",progress:\"done\",up:\"Move up\",down:\"Move down\",del:\"Delete\",hint:\"Conventional Commits format: type(scope): description. Keep each commit small and working; mark steps as you commit them.\",tFeat:\"feat — new feature\",tFix:\"fix — bug fix\",tDocs:\"docs — documentation\",tRefactor:\"refactor — no behavior change\",tTest:\"test — tests\",tChore:\"chore — maintenance\"},pt:{task:\"Tarefa grande\",taskPh:\"ex.: Adicionar login com e-mail e senha\",step:\"Descrição do passo\",stepPh:\"ex.: criar componente do formulário de login\",type:\"Tipo\",scope:\"Escopo (opcional)\",scopePh:\"ex.: auth\",add:\"Adicionar passo\",messages:\"Mensagens de commit (em ordem)\",copyAll:\"Copiar todas\",clear:\"Limpar plano\",copied:\"Copiado!\",empty:\"Nenhum passo ainda. Divida a tarefa em passos pequenos, um commit cada.\",need:\"Descreva o passo primeiro.\",progress:\"feitos\",up:\"Subir\",down:\"Descer\",del:\"Excluir\",hint:\"Formato Conventional Commits: tipo(escopo): descrição. Mantenha cada commit pequeno e funcionando; marque os passos conforme commita.\",tFeat:\"feat — nova funcionalidade\",tFix:\"fix — correção de bug\",tDocs:\"docs — documentação\",tRefactor:\"refactor — sem mudar comportamento\",tTest:\"test — testes\",tChore:\"chore — manutenção\"},es:{task:\"Tarea grande\",taskPh:\"ej.: Agregar inicio de sesión con correo y contraseña\",step:\"Descripción del paso\",stepPh:\"ej.: crear componente del formulario de acceso\",type:\"Tipo\",scope:\"Alcance (opcional)\",scopePh:\"ej.: auth\",add:\"Agregar paso\",messages:\"Mensajes de commit (en orden)\",copyAll:\"Copiar todos\",clear:\"Limpiar plan\",copied:\"¡Copiado!\",empty:\"Aún no hay pasos. Divide la tarea en pasos pequeños, un commit cada uno.\",need:\"Describe el paso primero.\",progress:\"hechos\",up:\"Subir\",down:\"Bajar\",del:\"Eliminar\",hint:\"Formato Conventional Commits: tipo(alcance): descripción. Mantén cada commit pequeño y funcional; marca los pasos a medida que confirmas.\",tFeat:\"feat — nueva función\",tFix:\"fix — corrección de bug\",tDocs:\"docs — documentación\",tRefactor:\"refactor — sin cambiar comportamiento\",tTest:\"test — pruebas\",tChore:\"chore — mantenimiento\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nconst TYPES=[[\"feat\",\"tFeat\"],[\"fix\",\"tFix\"],[\"docs\",\"tDocs\"],[\"refactor\",\"tRefactor\"],[\"test\",\"tTest\"],[\"chore\",\"tChore\"]];\nlet st={task:\"\",steps:[]};\ntry{const p=JSON.parse(localStorage.getItem(NS+\"state\")||\"null\");if(p)st=Object.assign(st,p);}catch(e){}\nconst save=()=>{try{localStorage.setItem(NS+\"state\",JSON.stringify(st));}catch(e){}};\nel.innerHTML='<label>'+esc(s.task)+'<input id=\"task\" type=\"text\" placeholder=\"'+esc(s.taskPh)+'\"><\/label>'\n+'<div class=\"card\"><label>'+esc(s.step)+'<input id=\"step\" type=\"text\" placeholder=\"'+esc(s.stepPh)+'\"><\/label>'\n+'<div class=\"grid2\"><div><label>'+esc(s.type)+'<select id=\"type\">'+TYPES.map(x=>'<option value=\"'+x[0]+'\">'+esc(s[x[1]])+'<\/option>').join(\"\")+'<\/select><\/label><\/div>'\n+'<div><label>'+esc(s.scope)+'<input id=\"scope\" type=\"text\" placeholder=\"'+esc(s.scopePh)+'\"><\/label><\/div><\/div>'\n+'<div class=\"row\"><button type=\"button\" id=\"add\">'+esc(s.add)+'<\/button><span id=\"msg\" class=\"warn\"><\/span><\/div><\/div>'\n+'<p id=\"prog\"><\/p><div class=\"bar\"><span id=\"barfill\" style=\"width:0%\"><\/span><\/div><div id=\"list\"><\/div>'\n+'<label>'+esc(s.messages)+'<textarea id=\"out\" rows=\"8\" class=\"mono\" readonly><\/textarea><\/label>'\n+'<div class=\"row\"><button type=\"button\" id=\"cp\">'+esc(s.copyAll)+'<\/button><button type=\"button\" class=\"ghost\" id=\"clr\">'+esc(s.clear)+'<\/button><span id=\"cmsg\" class=\"ok\"><\/span><\/div>'\n+'<p>'+esc(s.hint)+'<\/p>';\nconst q=id=>el.querySelector(\"#\"+id);\nq(\"task\").value=st.task;\nq(\"task\").addEventListener(\"input\",()=>{st.task=q(\"task\").value;save();});\nfunction message(step){\n let d=step.text.trim().replace(/\\.$/,\"\");\n d=d.charAt(0).toLowerCase()+d.slice(1);\n const scope=step.scope.trim().toLowerCase().replace(/\\s+/g,\"-\");\n return step.type+(scope?\"(\"+scope+\")\":\"\")+\": \"+d;\n}\nfunction render(){\n const done=st.steps.filter(x=>x.done).length;\n q(\"prog\").textContent=st.steps.length?(done+\" / \"+st.steps.length+\" \"+s.progress):\"\";\n q(\"barfill\").style.width=(st.steps.length?Math.round(done/st.steps.length*100):0)+\"%\";\n if(!st.steps.length){q(\"list\").innerHTML='<p>'+esc(s.empty)+'<\/p>';q(\"out\").value=\"\";return;}\n q(\"list\").innerHTML='<ol>'+st.steps.map((step,i)=>'<li><label><input type=\"checkbox\" data-done=\"'+i+'\"'+(step.done?\" checked\":\"\")+'> '\n  +'<span class=\"mono\"'+(step.done?' style=\"text-decoration:line-through\"':\"\")+'>'+esc(message(step))+'<\/span><\/label> '\n  +'<button type=\"button\" class=\"ghost\" data-up=\"'+i+'\" aria-label=\"'+esc(s.up)+'\">↑<\/button>'\n  +'<button type=\"button\" class=\"ghost\" data-down=\"'+i+'\" aria-label=\"'+esc(s.down)+'\">↓<\/button>'\n  +'<button type=\"button\" class=\"ghost\" data-del=\"'+i+'\">'+esc(s.del)+'<\/button><\/li>').join(\"\")+'<\/ol>';\n q(\"out\").value=st.steps.map((step,i)=>(i+1)+\". \"+message(step)).join(\"\\n\");\n q(\"list\").querySelectorAll(\"[data-done]\").forEach(cb=>cb.addEventListener(\"change\",()=>{\n  st.steps[Number(cb.dataset.done)].done=cb.checked;save();render();}));\n q(\"list\").querySelectorAll(\"[data-del]\").forEach(b=>b.addEventListener(\"click\",()=>{\n  st.steps.splice(Number(b.dataset.del),1);save();render();}));\n q(\"list\").querySelectorAll(\"[data-up]\").forEach(b=>b.addEventListener(\"click\",()=>{\n  const i=Number(b.dataset.up);if(i>0){const tmp=st.steps[i-1];st.steps[i-1]=st.steps[i];st.steps[i]=tmp;save();render();}}));\n q(\"list\").querySelectorAll(\"[data-down]\").forEach(b=>b.addEventListener(\"click\",()=>{\n  const i=Number(b.dataset.down);if(i<st.steps.length-1){const tmp=st.steps[i+1];st.steps[i+1]=st.steps[i];st.steps[i]=tmp;save();render();}}));\n}\nq(\"add\").addEventListener(\"click\",()=>{\n const text=q(\"step\").value.trim();\n if(!text){q(\"msg\").textContent=s.need;return;}\n q(\"msg\").textContent=\"\";\n st.steps.push({text:text,type:q(\"type\").value,scope:q(\"scope\").value,done:false});\n q(\"step\").value=\"\";save();render();q(\"step\").focus();\n});\nq(\"step\").addEventListener(\"keydown\",e=>{if(e.key===\"Enter\")q(\"add\").click();});\nq(\"cp\").addEventListener(\"click\",async()=>{if(!q(\"out\").value)return;\n try{await navigator.clipboard.writeText(q(\"out\").value);}catch(e){q(\"out\").select();document.execCommand(\"copy\");}\n q(\"cmsg\").textContent=s.copied;setTimeout(()=>q(\"cmsg\").textContent=\"\",2000);});\nq(\"clr\").addEventListener(\"click\",()=>{st={task:\"\",steps:[]};q(\"task\").value=\"\";save();render();});\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
